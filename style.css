@@ -1,0 +1,126 @@
+/* Estilos Base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 56px; /* Ajuste para la barra de navegación fija */
+}
+
+/* Header con imagen de fondo */
+.header-background {
+    background-image: url('https://t4.ftcdn.net/jpg/02/82/00/75/360_F_282007508_wdCUP7hUMNK1Cuzj7XmOcFmzyzJ0Nnp9.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 50vh; /* 50% de la altura de la ventana */
+    width: 100%;
+    position: relative;
+}
+
+.header-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Capa oscura para legibilidad del texto de la navbar */
+}
+
+
+/* Barra de navegación */
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+/* Tarjetas de Producto */
+.card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px; /* Altura fija para la imagen */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+}
+
+.card-body {
+    flex-grow: 1; /* Permite que el cuerpo de la tarjeta crezca */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    height: 3.5rem; /* Espacio para hasta dos líneas de título */
+    overflow: hidden;
+    font-weight: bold;
+}
+
+.card-text {
+    flex-grow: 1; /* Empuja el botón hacia abajo */
+    height: 1.5rem; /* Espacio para una línea de descripción */
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+
+/* Animación del contador del carrito */
+#cartCount {
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+/* Asegura que la animación mantenga la posición original */
+#cartCount.position-absolute {
+    transform-origin: center;
+}
+
+/* Spinner de carga */
+#loadingSpinner {
+    padding: 3rem;
+}
+
+/* Estilos para ítems en el modal del carrito */
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 5px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h6 {
+    margin-bottom: 0.25rem;
+}
+
+.cart-item-subtotal {
+    font-weight: bold;
+    min-width: 100px;
+    text-align: right;
+}
